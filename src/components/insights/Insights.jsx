@@ -93,30 +93,30 @@ export const Insights = () => {
   const insights = getInsights();
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4 md:space-y-6">
       <div className="flex items-center gap-2 mb-2">
         <Sparkles className="w-5 h-5 text-brand-primary animate-pulse" />
         <h3 className="text-sm font-bold text-white tracking-widest uppercase opacity-70">Smart Insights</h3>
       </div>
       
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
         {insights.map((insight, index) => (
           <motion.div 
             key={insight.id}
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: index * 0.1 }}
-            className="bg-gray-900 border border-gray-800 rounded-2xl p-6 group hover:border-gray-700 transition-all shadow-lg min-h-[180px] flex flex-col justify-between cursor-pointer"
+            className="bg-gray-900 border border-gray-800 rounded-xl md:rounded-2xl p-4 md:p-6 group hover:border-gray-700 transition-all shadow-lg min-h-[160px] md:min-h-[180px] flex flex-col justify-between cursor-pointer"
             onClick={() => setSelectedInsight(insight)}
           >
             <div>
-              <div className={`w-12 h-12 rounded-xl ${insight.bg} ${insight.color} flex items-center justify-center mb-4 transform group-hover:scale-110 transition-transform duration-300`}>
-                <insight.icon className="w-6 h-6" />
+              <div className={`w-10 md:w-12 h-10 md:h-12 rounded-xl ${insight.bg} ${insight.color} flex items-center justify-center mb-3 md:mb-4 transform group-hover:scale-110 transition-transform duration-300`}>
+                <insight.icon className="w-5 md:w-6 h-5 md:h-6" />
               </div>
-              <h4 className="text-white font-bold mb-2 tracking-tight">{insight.title}</h4>
-              <p className="text-sm text-gray-400 leading-relaxed">{insight.description}</p>
+              <h4 className="text-white font-bold mb-1 md:mb-2 tracking-tight text-sm md:text-base">{insight.title}</h4>
+              <p className="text-xs md:text-sm text-gray-400 leading-relaxed line-clamp-2">{insight.description}</p>
             </div>
-            <button className="mt-4 flex items-center gap-1 text-[10px] font-bold uppercase tracking-widest text-brand-primary opacity-0 group-hover:opacity-100 transition-opacity">
+            <button className="mt-3 md:mt-4 flex items-center gap-1 text-[10px] font-bold uppercase tracking-widest text-brand-primary opacity-0 group-hover:opacity-100 transition-opacity">
               View Details <ArrowRight className="w-3 h-3" />
             </button>
           </motion.div>
@@ -139,36 +139,36 @@ export const Insights = () => {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 20 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative bg-gray-900 border border-gray-800 rounded-3xl w-full max-w-lg overflow-hidden shadow-2xl"
+              className="relative bg-gray-900 border border-gray-800 rounded-2xl md:rounded-3xl w-full max-w-lg max-h-[90vh] overflow-hidden shadow-2xl"
             >
-              <div className="p-6 border-b border-gray-800 flex items-center justify-between">
-                <div className="flex items-center gap-3">
-                  <div className={`w-10 h-10 rounded-xl ${selectedInsight.bg} ${selectedInsight.color} flex items-center justify-center`}>
-                    <selectedInsight.icon className="w-5 h-5" />
+              <div className="p-4 md:p-6 border-b border-gray-800 flex items-center justify-between">
+                <div className="flex items-center gap-2 md:gap-3">
+                  <div className={`w-8 md:w-10 h-8 md:h-10 rounded-xl ${selectedInsight.bg} ${selectedInsight.color} flex items-center justify-center`}>
+                    <selectedInsight.icon className="w-4 md:w-5 h-4 md:h-5" />
                   </div>
-                  <h3 className="text-lg font-bold text-white">{selectedInsight.title}</h3>
+                  <h3 className="text-base md:text-lg font-bold text-white">{selectedInsight.title}</h3>
                 </div>
                 <button 
                   onClick={() => setSelectedInsight(null)}
-                  className="p-2 hover:bg-gray-800 rounded-full text-gray-400 hover:text-white transition-all"
+                  className="p-1.5 md:p-2 hover:bg-gray-800 rounded-full text-gray-400 hover:text-white transition-all"
                 >
-                  <X className="w-5 h-5" />
+                  <X className="w-4 md:w-5 h-4 md:h-5" />
                 </button>
               </div>
 
-              <div className="p-6 space-y-4">
-                <p className="text-sm text-gray-300 leading-relaxed">{selectedInsight.details}</p>
+              <div className="p-4 md:p-6 space-y-3 md:space-y-4 overflow-y-auto max-h-[calc(90vh-80px)]">
+                <p className="text-xs md:text-sm text-gray-300 leading-relaxed">{selectedInsight.details}</p>
                 
                 {selectedInsight.breakdown && (
-                  <div className="mt-4">
-                    <h4 className="text-xs font-bold text-gray-500 uppercase tracking-widest mb-3">Category Breakdown</h4>
+                  <div className="mt-3 md:mt-4">
+                    <h4 className="text-[10px] md:text-xs font-bold text-gray-500 uppercase tracking-widest mb-2 md:mb-3">Category Breakdown</h4>
                     <div className="space-y-2">
                       {selectedInsight.breakdown.map((item, i) => (
-                        <div key={i} className="flex items-center justify-between p-3 bg-gray-800/50 rounded-lg">
-                          <span className="text-sm text-white">{item.category}</span>
+                        <div key={i} className="flex items-center justify-between p-2 md:p-3 bg-gray-800/50 rounded-lg">
+                          <span className="text-xs md:text-sm text-white">{item.category}</span>
                           <div className="text-right">
-                            <span className="text-sm font-bold text-white">${item.amount.toLocaleString()}</span>
-                            <span className="text-xs text-gray-500 ml-2">({item.percentage}%)</span>
+                            <span className="text-xs md:text-sm font-bold text-white">${item.amount.toLocaleString()}</span>
+                            <span className="text-[10px] md:text-xs text-gray-500 ml-1 md:ml-2">({item.percentage}%)</span>
                           </div>
                         </div>
                       ))}
@@ -177,13 +177,13 @@ export const Insights = () => {
                 )}
 
                 {selectedInsight.stats && (
-                  <div className="mt-4">
-                    <h4 className="text-xs font-bold text-gray-500 uppercase tracking-widest mb-3">Statistics</h4>
-                    <div className="grid grid-cols-2 gap-3">
+                  <div className="mt-3 md:mt-4">
+                    <h4 className="text-[10px] md:text-xs font-bold text-gray-500 uppercase tracking-widest mb-2 md:mb-3">Statistics</h4>
+                    <div className="grid grid-cols-2 gap-2 md:gap-3">
                       {selectedInsight.stats.map((stat, i) => (
-                        <div key={i} className="p-3 bg-gray-800/50 rounded-lg">
-                          <p className="text-xs text-gray-500">{stat.label}</p>
-                          <p className="text-sm font-bold text-white">{stat.value}</p>
+                        <div key={i} className="p-2 md:p-3 bg-gray-800/50 rounded-lg">
+                          <p className="text-[10px] md:text-xs text-gray-500">{stat.label}</p>
+                          <p className="text-xs md:text-sm font-bold text-white">{stat.value}</p>
                         </div>
                       ))}
                     </div>

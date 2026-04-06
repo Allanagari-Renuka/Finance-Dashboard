@@ -1,9 +1,9 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Search, Bell, User, Shield, ShieldCheck, LogOut, Settings, ChevronDown, X, Check } from 'lucide-react';
+import { Search, Bell, User, Shield, ShieldCheck, LogOut, Settings, ChevronDown, X, Menu } from 'lucide-react';
 import { useFinance } from '../../context/FinanceContext';
 import { motion, AnimatePresence } from 'framer-motion';
 
-export const Navbar = () => {
+export const Navbar = ({ onMenuClick }) => {
   const { 
     role, setRole, searchTerm, setSearchTerm, 
     isLoggedIn, user, logout, setActiveSection,
@@ -48,13 +48,19 @@ export const Navbar = () => {
   };
 
   return (
-    <nav className={`h-16 border-b flex items-center justify-between px-8 sticky top-0 z-30 ${isDark ? 'border-gray-800 bg-bg-sidebar/50' : 'border-gray-300 bg-white/80'} backdrop-blur-md`}>
-      <div className="flex items-center gap-4 flex-1 max-w-xl">
-        <div className="relative w-full group">
+    <nav className={`h-14 md:h-16 border-b flex items-center justify-between px-3 md:px-6 lg:px-8 sticky top-0 z-30 ${isDark ? 'border-gray-800 bg-bg-sidebar/50' : 'border-gray-300 bg-white/80'} backdrop-blur-md`}>
+      <div className="flex items-center gap-2 md:gap-4 flex-1 max-w-xl">
+        <button 
+          onClick={onMenuClick}
+          className={`lg:hidden p-2 rounded-lg transition-all ${isDark ? 'text-gray-400 hover:text-white hover:bg-gray-800' : 'text-gray-600 hover:text-gray-900 hover:bg-gray-200'}`}
+        >
+          <Menu className="w-5 h-5" />
+        </button>
+        <div className="relative w-full group hidden sm:block">
           <Search className={`absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 group-focus-within:text-brand-primary transition-colors ${isDark ? 'text-gray-400' : 'text-gray-500'}`} />
           <input 
             type="text" 
-            placeholder="Search transactions..." 
+            placeholder="Search..." 
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             className={`w-full border rounded-lg py-2 pl-10 pr-4 text-sm focus:outline-none focus:ring-2 focus:ring-brand-primary/20 focus:border-brand-primary transition-all duration-300 ${isDark ? 'bg-gray-900 border-gray-800 text-white' : 'bg-gray-100 border-gray-300 text-gray-900'}`}
@@ -70,25 +76,24 @@ export const Navbar = () => {
         </div>
       </div>
 
-      <div className="flex items-center gap-6">
-        <div className={`flex items-center gap-2 p-1 rounded-full border transition-colors cursor-pointer pr-4 shadow-sm ${isDark ? 'bg-gray-900 border-gray-800 hover:border-gray-700' : 'bg-gray-200 border-gray-300 hover:border-gray-400'}`}>
+      <div className="flex items-center gap-2 md:gap-6">
+        <div className={`flex items-center gap-1 md:gap-2 p-1 rounded-full border transition-colors cursor-pointer pr-2 md:pr-4 shadow-sm ${isDark ? 'bg-gray-900 border-gray-800 hover:border-gray-700' : 'bg-gray-200 border-gray-300 hover:border-gray-400'}`}>
           <button 
             onClick={() => setRole('Viewer')}
-            className={`flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium transition-all duration-300 ${role === 'Viewer' ? 'bg-amber-100 text-amber-700 shadow-sm shadow-amber-500/20' : isDark ? 'text-gray-400 hover:text-white' : 'text-gray-600 hover:text-gray-900'}`}
+            className={`flex items-center gap-1 md:gap-2 px-2 md:px-3 py-1.5 rounded-full text-xs font-medium transition-all duration-300 ${role === 'Viewer' ? 'bg-amber-100 text-amber-700 shadow-sm shadow-amber-500/20' : isDark ? 'text-gray-400 hover:text-white' : 'text-gray-600 hover:text-gray-900'}`}
           >
             <Shield className="w-3.5 h-3.5" />
-            Viewer
+            <span className="hidden md:inline">Viewer</span>
           </button>
           <button 
             onClick={() => setRole('Admin')}
-            className={`flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium transition-all duration-300 ${role === 'Admin' ? 'bg-emerald-100 text-emerald-700 shadow-sm shadow-emerald-500/20' : isDark ? 'text-gray-400 hover:text-white' : 'text-gray-600 hover:text-gray-900'}`}
+            className={`flex items-center gap-1 md:gap-2 px-2 md:px-3 py-1.5 rounded-full text-xs font-medium transition-all duration-300 ${role === 'Admin' ? 'bg-emerald-100 text-emerald-700 shadow-sm shadow-emerald-500/20' : isDark ? 'text-gray-400 hover:text-white' : 'text-gray-600 hover:text-gray-900'}`}
           >
             <ShieldCheck className="w-3.5 h-3.5" />
-            Admin
+            <span className="hidden md:inline">Admin</span>
           </button>
         </div>
 
-        {/* Notifications */}
         <div className="relative" ref={notificationRef}>
           <button 
             onClick={() => setShowNotifications(!showNotifications)}
@@ -147,7 +152,6 @@ export const Navbar = () => {
           </AnimatePresence>
         </div>
 
-        {/* Profile */}
         <div className="relative" ref={profileRef}>
           {isLoggedIn ? (
             <button 
