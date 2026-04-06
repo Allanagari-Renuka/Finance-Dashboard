@@ -1,65 +1,70 @@
-🏦 Finance Dashboard
+# 🏦 Finance Dashboard
 
-🔗 Live Demo: https://finance-dashboard-red-nine.vercel.app/
+A modern, interactive **Finance Dashboard** built with React to help users track income, expenses, and financial trends with clean visualizations and intuitive controls.
 
-A modern finance dashboard built to help users track income, expenses, and financial trends through a clean and interactive UI.
+![Finance Dashboard Preview](https://via.placeholder.com/800x400/1e3a8a/ffffff?text=Finance+Dashboard+Preview)
+<!-- Replace the link above with a real screenshot or GIF of your app (highly recommended for maximum impact) -->
 
-✨ Features
-📊 Dashboard Overview
-Displays Total Balance, Income, and Expenses
-Includes:
-📈 Balance trend (time-based visualization)
-🥧 Spending breakdown (category-based chart)
-📋 Transactions Section
-View all transactions with:
-Date
-Amount
-Category
-Type (Income / Expense)
-Features:
-🔍 Search transactions
-🔃 Sort by date/amount
-🎯 Filter by type/category
-🔐 Role-Based UI
-Viewer → Read-only access
-Admin → Add/Edit transactions
-Role switching available via UI toggle
-📊 Insights Section
-Highlights:
-Highest spending category
-Monthly comparison
-Key financial observations
-🧠 State Management
-Implemented using React Context API
-Handles:
-Transactions data
-Filters
-User role
-🎨 UI & UX
-Clean and modern design
-Fully responsive (mobile + desktop)
-Handles empty states gracefully
-🚀 Optional Enhancements Implemented
-✅ LocalStorage persistence
-✅ Smooth animations
-✅ Modular component structure
-🛠️ Tech Stack
-React + Vite
-Tailwind CSS
-Recharts
-Framer Motion
-📦 Installation
+## ✨ Live Demo
+
+Experience the dashboard live:  
+**[🔗 View Live Demo](https://finance-dashboard-red-nine.vercel.app/)**
+
+## 🎯 Key Features
+
+### 📊 Dashboard Overview
+- **Real-time metrics**: Total Balance, Total Income, and Total Expenses
+- **Balance Trend**: Interactive line chart showing financial progress over time
+- **Spending Breakdown**: Pie chart for category-wise expense distribution
+
+### 📋 Transactions Management
+- Comprehensive transaction list with:
+  - Date
+  - Amount
+  - Category
+  - Type (Income / Expense)
+- Advanced controls:
+  - 🔍 Search by keywords
+  - 🔃 Sort by date or amount
+  - 🎯 Filter by type (Income/Expense) and category
+
+### 🔐 Role-Based Access Control
+- **Viewer Role**: Read-only access (perfect for sharing reports)
+- **Admin Role**: Full access to add, edit, and delete transactions
+- Easy role switching via UI toggle
+
+### 📈 Insights Section
+- Smart highlights including:
+  - Highest spending category
+  - Monthly income vs expense comparison
+  - Actionable financial observations
+
+### 🧠 Additional Highlights
+- **State Management** with React Context API (Transactions, Filters, and User Role)
+- **Data Persistence** using LocalStorage
+- **Smooth Animations** powered by Framer Motion
+- Graceful empty states and loading handling
+
+## 🛠️ Tech Stack
+
+- **Frontend**: React + Vite
+- **Styling**: Tailwind CSS
+- **Charts**: Recharts
+- **Animations**: Framer Motion
+- **State**: React Context API
+- **Storage**: LocalStorage (with mock data)
+
+## 🚀 Installation & Setup
+
+```bash
+# Clone the repository
 git clone https://github.com/Allanagari-Renuka/Finance-Dashboard.git
+
+# Navigate to the project directory
 cd Finance-Dashboard
+
+# Install dependencies
 npm install
+
+# Start the development server
 npm run dev
-📌 Approach
-
-This project focuses on building a user-friendly financial dashboard with clear data visualization and structured components.
-
-Emphasis on clean UI and usability
-Used mock data + local storage for persistence
-Designed components for reusability and scalability
-
-👤 Author
-Renuka Allanagari 
