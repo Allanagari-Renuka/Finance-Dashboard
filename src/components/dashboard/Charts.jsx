@@ -69,11 +69,11 @@ export const BalanceTrendChart = () => {
   const trendData = computeTrend();
 
   return (
-    <div className={`border rounded-2xl p-6 h-[400px] flex flex-col shadow-xl ${isDark ? 'bg-gray-900 border-gray-800' : 'bg-white border-gray-200'}`}>
-      <div className="flex items-center justify-between mb-8">
+    <div className={`border rounded-xl md:rounded-2xl p-4 md:p-6 h-[300px] md:h-[400px] flex flex-col shadow-xl ${isDark ? 'bg-gray-900 border-gray-800' : 'bg-white border-gray-200'}`}>
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4 md:mb-8">
         <div>
-          <h3 className={`text-lg font-bold tracking-tight uppercase text-xs opacity-60 ${isDark ? 'text-white' : 'text-gray-700'}`}>Balance Trend</h3>
-          <p className={`text-2xl font-bold tracking-tighter mt-1 ${isDark ? 'text-white' : 'text-gray-900'}`}>${totals.balance.toLocaleString()}</p>
+          <h3 className={`text-sm md:text-lg font-bold tracking-tight uppercase text-xs opacity-60 ${isDark ? 'text-white' : 'text-gray-700'}`}>Balance Trend</h3>
+          <p className={`text-xl md:text-2xl font-bold tracking-tighter mt-1 ${isDark ? 'text-white' : 'text-gray-900'}`}>${totals.balance.toLocaleString()}</p>
         </div>
         <div className="flex items-center gap-2">
           <span className="w-3 h-3 rounded-full bg-brand-primary" />
@@ -137,8 +137,8 @@ export const CategoryChart = () => {
   }));
 
   return (
-    <div className={`border rounded-2xl p-6 h-[400px] flex flex-col items-center justify-center shadow-xl ${isDark ? 'bg-gray-900 border-gray-800' : 'bg-white border-gray-200'}`}>
-      <h3 className={`text-lg font-bold mb-6 uppercase text-xs opacity-60 tracking-widest self-start ${isDark ? 'text-white' : 'text-gray-700'}`}>Spending Distribution</h3>
+    <div className={`border rounded-xl md:rounded-2xl p-4 md:p-6 h-[300px] md:h-[400px] flex flex-col items-center justify-center shadow-xl ${isDark ? 'bg-gray-900 border-gray-800' : 'bg-white border-gray-200'}`}>
+      <h3 className={`text-sm md:text-lg font-bold mb-4 md:mb-6 uppercase text-xs opacity-60 tracking-widest self-start ${isDark ? 'text-white' : 'text-gray-700'}`}>Spending Distribution</h3>
       <div className="flex-1 w-full">
         <ResponsiveContainer width="100%" height="100%">
           <PieChart>

@@ -1,70 +1,115 @@
-# 🏦 Finance Dashboard
+🏦 Finance Dashboard
 
-A modern, interactive **Finance Dashboard** built with React to help users track income, expenses, and financial trends with clean visualizations and intuitive controls.
+A modern, high-performance financial dashboard built with React, Vite, and Tailwind CSS.
+Track income, manage expenses, and visualize financial data with an intuitive UI.
 
-![Finance Dashboard Preview](https://via.placeholder.com/800x400/1e3a8a/ffffff?text=Finance+Dashboard+Preview)
-<!-- Replace the link above with a real screenshot or GIF of your app (highly recommended for maximum impact) -->
+✨ Features
+📊 Live Financial Summary
+Real-time calculation of Income, Expense, and Balance
+📈 Interactive Charts
+Monthly Balance Trend
+Category-wise Spending Breakdown
+📋 Advanced Transactions Table
+🔍 Search transactions
+🔃 Sort by date or amount
+🎯 Filter by type & category
+🔐 Role-Based Access
+Viewer → Read-only
+Admin → Full CRUD operations
+💾 Local Storage Persistence
+Saves user data locally
+📱 Responsive UI
+Mobile-first design with smooth animations
+📸 Screenshots
+🖥️ Dashboard Overview
 
-## ✨ Live Demo
+📊 Charts View
 
-Experience the dashboard live:  
-**[🔗 View Live Demo](https://finance-dashboard-red-nine.vercel.app/)**
+📋 Transactions Table
 
-## 🎯 Key Features
+📌 Add your screenshots inside a /screenshots folder in your project
 
-### 📊 Dashboard Overview
-- **Real-time metrics**: Total Balance, Total Income, and Total Expenses
-- **Balance Trend**: Interactive line chart showing financial progress over time
-- **Spending Breakdown**: Pie chart for category-wise expense distribution
+🛠️ Tech Stack
+Frontend: React + Vite
+Styling: Tailwind CSS
+Charts: Recharts
+Icons: Lucide React
+Animations: Framer Motion
+Utilities: clsx, tailwind-merge
+📋 Prerequisites
 
-### 📋 Transactions Management
-- Comprehensive transaction list with:
-  - Date
-  - Amount
-  - Category
-  - Type (Income / Expense)
-- Advanced controls:
-  - 🔍 Search by keywords
-  - 🔃 Sort by date or amount
-  - 🎯 Filter by type (Income/Expense) and category
+Make sure you have:
 
-### 🔐 Role-Based Access Control
-- **Viewer Role**: Read-only access (perfect for sharing reports)
-- **Admin Role**: Full access to add, edit, and delete transactions
-- Easy role switching via UI toggle
-
-### 📈 Insights Section
-- Smart highlights including:
-  - Highest spending category
-  - Monthly income vs expense comparison
-  - Actionable financial observations
-
-### 🧠 Additional Highlights
-- **State Management** with React Context API (Transactions, Filters, and User Role)
-- **Data Persistence** using LocalStorage
-- **Smooth Animations** powered by Framer Motion
-- Graceful empty states and loading handling
-
-## 🛠️ Tech Stack
-
-- **Frontend**: React + Vite
-- **Styling**: Tailwind CSS
-- **Charts**: Recharts
-- **Animations**: Framer Motion
-- **State**: React Context API
-- **Storage**: LocalStorage (with mock data)
-
-## 🚀 Installation & Setup
-
-```bash
-# Clone the repository
-git clone https://github.com/Allanagari-Renuka/Finance-Dashboard.git
-
-# Navigate to the project directory
-cd Finance-Dashboard
-
-# Install dependencies
+Node.js (v16+)
+npm / yarn / pnpm
+Modern browser
+🚀 Getting Started
+1️⃣ Clone the Repository
+git clone <your-repo-link>
+cd finance-dashboard
+2️⃣ Install Dependencies
 npm install
 
 # Start the development server
 npm run dev
+
+👉 Open: http://localhost:5173
+
+📦 Available Scripts
+Command	Description
+npm run dev	Start development server
+npm run build	Build production app
+npm run preview	Preview production build
+npm run lint	Check code quality
+🏗️ Project Structure
+finance-dashboard/
+├── public/
+├── src/
+│   ├── components/
+│   ├── context/
+│   ├── pages/
+│   ├── hooks/
+│   ├── utils/
+│   ├── charts/
+│   ├── App.jsx
+│   └── main.jsx
+├── index.html
+├── package.json
+├── tailwind.config.js
+├── vite.config.js
+🧠 State Management
+
+Uses React Context API (FinanceContext)
+
+Centralized data management
+Sync across UI components
+Role-based rendering
+🎨 Design Highlights
+Fintech-style dark theme (slate + accent colors)
+Sidebar + Navbar layout
+Smooth animations using Framer Motion
+🚀 Deployment
+Vercel
+vercel
+Netlify
+netlify deploy --prod
+🔒 Data Handling
+Uses localStorage
+No backend required
+🤝 Contributing
+Fork the repo
+Create a branch
+Commit changes
+Push to GitHub
+Open a PR
+👤 Author
+
+Renuka
+
+🙏 Acknowledgements
+
+Inspired by modern fintech dashboards and UI systems similar to your earlier project structure
+
+⭐ Support
+
+If you like this project, give it a ⭐ on GitHub!
